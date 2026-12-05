@@ -1,0 +1,38 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block title %}Book {{ flight.flight_number }} | SkyBook{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/book.css' %}">{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="page-title">Passenger Details</h2>
+
+    <div class="book-layout">
+        <form method="POST" class="book-form" id="bookForm" data-price="{{ flight.price }}" data-seats="{{ flight.seats }}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <p class="hint">Maximum 6 seats in one booking. {{ flight.seats }} seats available.</p>
+            <button type="submit" class="btn full">Confirm Booking</button>
+        </form>
+
+        <div class="summary">
+            <h3>{{ flight.airline }} | {{ flight.flight_number }}</h3>
+            <div class="trip">
+                <div>
+                    <h2>{{ flight.source }}</h2>
+                    <p>{{ flight.departure|date:"H:i" }}</p>
+                </div>
+                <span>&#9992;</span>
+                <div>
+                    <h2>{{ flight.destination }}</h2>
+                    <p>{{ flight.arrival|date:"H:i" }}</p>
+                </div>
+            </div>
+            <p class="row"><span>Date</span><span>{{ flight.departure|date:"d M Y" }}</span></p>
+            <p class="row"><span>Duration</span><span>{{ flight.duration_text }}</span></p>
+            <p class="row"><span>Price per seat</span><span>&#8377; {{ flight.price|floatformat:"-2" }}</span></p>
+            <p class="row total"><span>Total</span><span>&#8377; <b id="totalPrice">{{ flight.price|floatformat:"-2" }}</b></span></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

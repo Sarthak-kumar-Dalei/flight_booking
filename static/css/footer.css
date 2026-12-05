@@ -1,0 +1,19 @@
+/* footer */
+
+footer {
+    background-color: var(--blue);
+    color: var(--cream);
+    text-align: center;
+    padding: 24px 10px;
+    font-size: 14px;
+    border-top: 4px solid var(--coral);
+}
+
+footer strong {
+    color: var(--white);
+    font-size: 20px;
+}
+
+footer span {
+    color: var(--peach);
+}

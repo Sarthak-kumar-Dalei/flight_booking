@@ -1,0 +1,72 @@
+/* my bookings page */
+
+.booking-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--white);
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    border-left: 6px solid var(--teal);
+    box-shadow: 0 4px 14px rgba(0, 129, 167, 0.15);
+}
+
+.booking-card.cancelled {
+    border-left-color: var(--coral);
+    opacity: 0.8;
+}
+
+.booking-card .ref {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--coral);
+    letter-spacing: 1px;
+}
+
+.booking-card h3 {
+    color: var(--blue);
+}
+
+.booking-card p {
+    font-size: 14px;
+}
+
+.booking-card .right {
+    text-align: right;
+}
+
+.amount {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 6px 0;
+}
+
+.empty-box {
+    background-color: var(--white);
+    text-align: center;
+    padding: 50px 20px;
+    border-radius: 14px;
+}
+
+.empty-box .big-icon {
+    font-size: 60px;
+    color: var(--teal);
+}
+
+.empty-box p {
+    margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+    .booking-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .booking-card .right {
+        text-align: left;
+        width: 100%;
+    }
+}

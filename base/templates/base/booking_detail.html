@@ -1,0 +1,57 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block title %}Ticket {{ booking.reference }} | SkyBook{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/ticket.css' %}">{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="ticket {{ booking.status|lower }}">
+        <div class="ticket-top">
+            <div>
+                <p class="small">{{ booking.flight.airline }}</p>
+                <h3>{{ booking.flight.flight_number }}</h3>
+            </div>
+            <span class="badge {{ booking.status|lower }}">{{ booking.status }}</span>
+        </div>
+
+        <div class="ticket-route">
+            <div>
+                <h1>{{ booking.flight.source }}</h1>
+                <p>{{ booking.flight.departure|date:"H:i" }}</p>
+            </div>
+            <div class="mid">
+                <span>&#9992;</span>
+                <p>{{ booking.flight.duration_text }}</p>
+            </div>
+            <div>
+                <h1>{{ booking.flight.destination }}</h1>
+                <p>{{ booking.flight.arrival|date:"H:i" }}</p>
+            </div>
+        </div>
+
+        <div class="ticket-cut"></div>
+
+        <div class="ticket-info">
+            <div><p class="small">Passenger</p><h4>{{ booking.passenger_name }}</h4></div>
+            <div><p class="small">Age</p><h4>{{ booking.passenger_age }}</h4></div>
+            <div><p class="small">Date</p><h4>{{ booking.flight.departure|date:"d M Y" }}</h4></div>
+            <div><p class="small">Seats</p><h4>{{ booking.seats_booked }}</h4></div>
+            <div><p class="small">Booking ID</p><h4>{{ booking.reference }}</h4></div>
+            <div><p class="small">Total paid</p><h4>&#8377; {{ booking.total_price|floatformat:"-2" }}</h4></div>
+        </div>
+
+        <p class="booked-on">Booked on {{ booking.booked_on|date:"d M Y, H:i" }} | Phone {{ booking.passenger_phone }}</p>
+    </div>
+
+    <div class="ticket-buttons">
+        <button type="button" class="btn" id="printBtn">Print Ticket</button>
+        <a href="{% url 'base:my_bookings' %}" class="btn outline">My Bookings</a>
+        {% if booking.status == 'Confirmed' %}
+        <form method="POST" action="{% url 'base:cancel_booking' booking.pk %}" id="cancelForm">
+            {% csrf_token %}
+            <button type="submit" class="btn danger">Cancel Booking</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

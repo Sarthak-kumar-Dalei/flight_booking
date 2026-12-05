@@ -1,0 +1,140 @@
+/* boarding pass style ticket */
+
+.ticket {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 129, 167, 0.3);
+}
+
+.ticket-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-image: linear-gradient(135deg, var(--blue), var(--teal));
+    color: var(--white);
+    padding: 18px 26px;
+}
+
+.ticket .small {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7780;
+}
+
+.ticket-top .small {
+    color: var(--peach);
+}
+
+.ticket-route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px;
+}
+
+.ticket-route h1 {
+    color: var(--blue);
+}
+
+.ticket-route .mid {
+    text-align: center;
+    color: var(--coral);
+}
+
+.ticket-route .mid span {
+    font-size: 34px;
+}
+
+/* dashed cut line with two round notches */
+.ticket-cut {
+    position: relative;
+    border-top: 3px dashed var(--peach);
+    margin: 0 20px;
+}
+
+.ticket-cut::before,
+.ticket-cut::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    width: 28px;
+    height: 28px;
+    background-color: var(--cream);
+    border-radius: 50%;
+}
+
+.ticket-cut::before {
+    left: -34px;
+}
+
+.ticket-cut::after {
+    right: -34px;
+}
+
+.ticket-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 26px;
+}
+
+.ticket-info h4 {
+    color: var(--text);
+}
+
+.booked-on {
+    background-color: var(--cream);
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+    color: #6b7780;
+}
+
+.ticket.cancelled {
+    opacity: 0.75;
+}
+
+.ticket.cancelled .ticket-top {
+    background-image: linear-gradient(135deg, #8c8c8c, #b5b5b5);
+}
+
+.ticket-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+    .ticket-route {
+        padding: 18px;
+    }
+
+    .ticket-route h1 {
+        font-size: 20px;
+    }
+
+    .ticket-info {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 18px;
+    }
+}
+
+/* only the ticket is printed */
+@media print {
+    .navbar,
+    footer,
+    .ticket-buttons,
+    .messages {
+        display: none;
+    }
+
+    body {
+        background-color: var(--white);
+    }
+}

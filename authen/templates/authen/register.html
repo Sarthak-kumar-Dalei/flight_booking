@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block title %}Register | SkyBook{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <p class="plane">&#9992;</p>
+    <h2>Create Account</h2>
+    <p class="sub-text">Join SkyBook in a minute</p>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn full">Register</button>
+    </form>
+    <p class="switch-text">Already registered? <a href="{% url 'authen:login' %}">Login</a></p>
+</div>
+{% endblock %}

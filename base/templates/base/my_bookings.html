@@ -1,0 +1,33 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block title %}My Bookings | SkyBook{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/my_bookings.css' %}">{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="page-title">My Bookings</h2>
+
+    {% for booking in bookings %}
+    <div class="booking-card {{ booking.status|lower }}">
+        <div class="left">
+            <p class="ref">{{ booking.reference }}</p>
+            <h3>{{ booking.flight.source }} &#9992; {{ booking.flight.destination }}</h3>
+            <p>{{ booking.flight.departure|date:"D, d M Y | H:i" }} | {{ booking.flight.flight_number }}</p>
+            <p>{{ booking.passenger_name }} | {{ booking.seats_booked }} seat{{ booking.seats_booked|pluralize }}</p>
+        </div>
+        <div class="right">
+            <span class="badge {{ booking.status|lower }}">{{ booking.status }}</span>
+            <p class="amount">&#8377; {{ booking.total_price|floatformat:"-2" }}</p>
+            <a href="{% url 'base:booking_detail' booking.pk %}" class="btn small">View Ticket</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-box">
+        <p class="big-icon">&#9992;</p>
+        <h3>No bookings yet</h3>
+        <p>Your tickets will show up here after you book a flight.</p>
+        <a href="{% url 'base:search' %}" class="btn">Search Flights</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

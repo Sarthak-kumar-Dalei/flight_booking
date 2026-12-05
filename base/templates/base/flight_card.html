@@ -1,0 +1,32 @@
+<div class="flight-card">
+    <div class="airline">
+        <h3>{{ flight.airline }}</h3>
+        <p>{{ flight.flight_number }}</p>
+    </div>
+
+    <div class="route">
+        <div class="point">
+            <h2>{{ flight.departure|date:"H:i" }}</h2>
+            <p>{{ flight.source }}</p>
+        </div>
+        <div class="line">
+            <span>{{ flight.duration_text }}</span>
+            <div class="bar"><i>&#9992;</i></div>
+        </div>
+        <div class="point">
+            <h2>{{ flight.arrival|date:"H:i" }}</h2>
+            <p>{{ flight.destination }}</p>
+        </div>
+    </div>
+
+    <div class="flight-side">
+        <p class="date">{{ flight.departure|date:"D, d M Y" }}</p>
+        <p class="price">&#8377; {{ flight.price|floatformat:"-2" }}</p>
+        {% if flight.seats == 0 %}
+            <span class="sold-out">Sold out</span>
+        {% else %}
+            <p class="seats-left {% if flight.seats < 10 %}low{% endif %}">{{ flight.seats }} seats left</p>
+            <a href="{% url 'base:book_flight' flight.pk %}" class="btn">Book Now</a>
+        {% endif %}
+    </div>
+</div>

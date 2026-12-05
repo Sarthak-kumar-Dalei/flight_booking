@@ -1,0 +1,37 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block title %}SkyBook | Book Flights Online{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/flights.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="cloud one">&#9729;</span>
+    <span class="cloud two">&#9729;</span>
+    <p class="tag">FLY ANYWHERE IN INDIA</p>
+    <h1>Your next trip is just a <span>click</span> away</h1>
+    <p class="hero-text">Search flights, pick a seat and get your ticket in seconds.</p>
+    <div class="search-card">
+        {% include 'base/search_form.html' %}
+    </div>
+</section>
+
+<section class="steps">
+    <div class="step"><span>1</span> Search</div>
+    <div class="step"><span>2</span> Choose</div>
+    <div class="step"><span>3</span> Book</div>
+    <div class="step"><span>4</span> Fly</div>
+</section>
+
+<section class="container">
+    <h2 class="page-title">Upcoming Flights</h2>
+    {% for flight in upcoming %}
+        {% include 'base/flight_card.html' %}
+    {% empty %}
+        <p class="empty-text">No flights yet. Run <b>python manage.py add_flights</b> to add sample flights.</p>
+    {% endfor %}
+    <a href="{% url 'base:search' %}" class="btn outline">See all flights</a>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+<form method="GET" action="{% url 'base:search' %}" class="search-form">
+    <div class="field">
+        <label>From</label>
+        <input type="text" name="source" list="cityList" placeholder="Source city" value="{{ request.GET.source }}">
+    </div>
+    <div class="field">
+        <label>To</label>
+        <input type="text" name="destination" list="cityList" placeholder="Destination city" value="{{ request.GET.destination }}">
+    </div>
+    <div class="field">
+        <label>Date</label>
+        <input type="date" name="date" id="searchDate" value="{{ request.GET.date }}">
+    </div>
+    <button type="submit" class="btn">Search Flights</button>
+
+    <datalist id="cityList">
+        {% for city in cities %}<option value="{{ city }}">{% endfor %}
+    </datalist>
+</form>
